@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MC-70 — Consulta de Manual</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #1a1710;
+      --panel: #22201a;
+      --border: #5a4e2a;
+      --gold: #c8a63c;
+      --gold-dim: #7a6420;
+      --amber: #f0a500;
+      --red: #c0392b;
+      --green: #2ecc71;
+      --text: #e8dfc0;
+      --text-dim: #8a7d5a;
+      --mono: 'Share Tech Mono', monospace;
+      --title: 'Oswald', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(90,78,42,0.15) 39px, rgba(90,78,42,0.15) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(90,78,42,0.1) 39px, rgba(90,78,42,0.1) 40px);
+    }
+
+    /* HEADER */
+    header {
+      background: var(--panel);
+      border-bottom: 3px solid var(--gold);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(
+        135deg, transparent, transparent 10px,
+        rgba(200,166,60,0.03) 10px, rgba(200,166,60,0.03) 20px
+      );
+    }
+    .logo-box {
+      border: 2px solid var(--gold);
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .logo-box::before, .logo-box::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      margin: 3px 0;
+    }
+    .logo-model {
+      font-family: var(--title);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 4px;
+      line-height: 1;
+    }
+    .logo-sub {
+      font-size: 9px;
+      color: var(--gold-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .header-info {
+      flex: 1;
+    }
+    .header-title {
+      font-family: var(--title);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      margin-top: 3px;
+    }
+    .status-lamp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+    .lamp {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    .lamp.off { background: #333; box-shadow: none; animation: none; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.5; }
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* PANEL */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+    .panel-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-num {
+      font-family: var(--title);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .panel-title {
+      font-family: var(--title);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .panel-body { padding: 20px; }
+
+    /* TEXTAREA */
+    label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #131210;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 12px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+    }
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(200,166,60,0.2);
+    }
+    textarea { min-height: 240px; }
+    input[type="text"] { height: 42px; }
+
+    /* BUTTON */
+    .btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--title);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: rgba(200,166,60,0.1);
+      box-shadow: 0 0 16px rgba(200,166,60,0.3);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled {
+      border-color: var(--border);
+      color: var(--text-dim);
+      cursor: not-allowed;
+      box-shadow: none;
+      background: transparent;
+    }
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 2px;
+      background: var(--gold);
+      animation: loading 1.2s infinite;
+    }
+    @keyframes loading {
+      0% { width: 0%; left: 0; }
+      50% { width: 70%; left: 15%; }
+      100% { width: 0%; left: 100%; }
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--panel);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.error { border-color: var(--red); color: var(--red); }
+
+    /* ANSWER BOX */
+    .answer-box {
+      margin-top: 16px;
+      background: #131210;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 14px;
+      min-height: 100px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-wrap;
+      position: relative;
+    }
+    .answer-box.empty { color: var(--text-dim); font-style: italic; }
+    .answer-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* DIVIDER / DECORATIONS */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+    .hint {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      line-height: 1.6;
+    }
+
+    /* CORNER SCREWS */
+    .panel::after {
+      content: '◆ ◆';
+      position: absolute;
+      bottom: 8px; right: 12px;
+      font-size: 8px;
+      color: var(--border);
+      letter-spacing: 4px;
+    }
+
+    /* TICKER */
+    .ticker {
+      background: #0e0d0a;
+      border-top: 1px solid var(--border);
+      padding: 6px 16px;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 18s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @media (max-width: 680px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-box">
+    <div class="logo-model">MC-70</div>
+    <div class="logo-sub">Metzger &amp; Filhos</div>
+  </div>
+  <div class="header-info">
+    <div class="header-title">Sistema de Consulta ao Manual</div>
+    <div class="header-sub">Elevador Manual de Carga — Ed. Revisada 1978</div>
+  </div>
+  <div class="status-lamp">
+    <div class="lamp" id="statusLamp"></div>
+    <span id="statusText">ONLINE</span>
+  </div>
+</header>
+
+<div class="ticker">
+  <span class="ticker-inner">
+    ⚠ PROIBIDO TRANSPORTE DE PESSOAS &nbsp;◆&nbsp; USO OBRIGATÓRIO DE LUVAS &nbsp;◆&nbsp; CAPACIDADE NOMINAL: 120 KG &nbsp;◆&nbsp; VELOCIDADE DE ELEVAÇÃO: 4–6 M/MIN &nbsp;◆&nbsp; INSPECIONAR CABO DIARIAMENTE &nbsp;◆&nbsp; NÃO USAR CABOS IMPROVISADOS &nbsp;◆&nbsp;
+  </span>
+</div>
+
+<div class="container">
+
+  <!-- PANEL 1: UPLOAD TEXT -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-num">01</div>
+      <div class="panel-title">Carregar Texto Base</div>
+    </div>
+    <div class="panel-body">
+      <label for="textInput">Texto do manual operacional</label>
+      <textarea id="textInput" placeholder="Cole aqui o conteúdo do manual..."></textarea>
+      <button class="btn" id="uploadBtn" onclick="uploadText()">▲ Enviar Texto para a IA</button>
+      <hr class="divider"/>
+      <p class="hint">O texto será armazenado no servidor e utilizado como base de conhecimento exclusivo para todas as perguntas.</p>
+    </div>
+  </div>
+
+  <!-- PANEL 2: ASK -->
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-num">02</div>
+      <div class="panel-title">Consulta ao Manual</div>
+    </div>
+    <div class="panel-body">
+      <label for="questionInput">Sua pergunta</label>
+      <input type="text" id="questionInput" placeholder="Ex: Qual a capacidade máxima de carga?" onkeydown="if(event.key==='Enter') askQuestion()"/>
+      <button class="btn" id="askBtn" onclick="askQuestion()">◆ Perguntar</button>
+      <hr class="divider"/>
+      <div class="answer-label">Resposta da IA</div>
+      <div class="answer-box empty" id="answerBox">Aguardando pergunta...</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const API_BASE = "http://localhost:3001";
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "show" + (isError ? " error" : "");
+    setTimeout(() => { t.className = ""; }, 3000);
+  }
+
+  async function uploadText() {
+    const text = document.getElementById("textInput").value.trim();
+    if (!text) { showToast("⚠ Insira o texto antes de enviar.", true); return; }
+
+    const btn = document.getElementById("uploadBtn");
+    btn.disabled = true;
+    btn.classList.add("btn-loading");
+    btn.textContent = "Enviando...";
+
+    try {
+      const res = await fetch(`${API_BASE}/upload-text`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erro desconhecido");
+      showToast("✓ Texto carregado com sucesso.");
+    } catch (e) {
+      showToast("✗ " + e.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("btn-loading");
+      btn.textContent = "▲ Enviar Texto para a IA";
+    }
+  }
+
+  async function askQuestion() {
+    const question = document.getElementById("questionInput").value.trim();
+    if (!question) { showToast("⚠ Digite uma pergunta.", true); return; }
+
+    const btn = document.getElementById("askBtn");
+    const box = document.getElementById("answerBox");
+
+    btn.disabled = true;
+    btn.classList.add("btn-loading");
+    btn.textContent = "Consultando...";
+    box.textContent = "Processando consulta...";
+    box.classList.add("empty");
+
+    try {
+      const res = await fetch(`${API_BASE}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Erro desconhecido");
+      box.textContent = data.answer;
+      box.classList.remove("empty");
+    } catch (e) {
+      box.textContent = "Erro: " + e.message;
+      box.classList.add("empty");
+      showToast("✗ " + e.message, true);
+    } finally {
+      btn.disabled = false;
+      btn.classList.remove("btn-loading");
+      btn.textContent = "◆ Perguntar";
+    }
+  }
+</script>
+
+</body>
+</html>
